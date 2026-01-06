@@ -14,12 +14,15 @@ body {
     display: flex;
     flex-direction: column;
 }
-h1 {
+
+h1, h2 {
     margin: 0;
     font-weight: 400;
     font-family: 'playfair display', sans-serif;
 }
-
+header h2, footer h2 {
+    font-size: 40px;
+}
 header {
     display: flex;
     justify-content: center;
@@ -43,8 +46,9 @@ header::before {
 .about-me {
     background-color: white;
     padding: 20px;
-    width: 30%;
-    height: 70%;
+    max-width: 480px;
+    min-width: 480px;
+    min-height: 70%;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -53,6 +57,8 @@ header::before {
 .image {
     z-index: 1;
     aspect-ratio: 1 / 1;
+    min-width: 200px;
+    max-width: 500px;
     position: relative;
     box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
@@ -63,9 +69,7 @@ img {
     height: 100%;
     object-fit: cover;
 }
-.header {
-    max-width: 500px;
-}
+
 .caption {
     width: 100%;
     position: absolute;
@@ -88,21 +92,21 @@ main > * {
     width: 80%;
 }
 
-ul {
+.work {
     list-style: none;
     margin: 0; 
     padding: 0;
     display: grid;
     gap: 50px;
     justify-content: space-between;
-    grid-template-columns: repeat(3, 300px);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
 li {
   display: flex;
   flex-direction: column;
   font-size: 16px;
-  min-width: 300px;
+
   height: 400px;
   max-height: 400px;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
@@ -126,10 +130,8 @@ li {
     gap: 8px;
     align-items: center;
 }
-.title > h1 {
-    font-size: 24px;
+.title > h2 {
     margin-right: auto;
-
 }
 
 
@@ -137,7 +139,8 @@ li {
 footer {
     background-color: #1190B1;
     color: white;
-    padding: 50px;
+
+    gap: 40px;
     display: flex;
     justify-content: space-around;
 }
@@ -153,7 +156,8 @@ footer p {
 .contacts {
     display: flex;
     flex-direction: column;
-    width: 30%;
+    width: 100%;
+    max-width: 320px;
     gap: 40px;
 }
 .contact-info {
@@ -175,9 +179,6 @@ footer p {
     display: flex;
     align-items: center;
     gap: 5px;
-}
-.footer {
-    max-width: 600px;
 }
 
 
@@ -237,3 +238,118 @@ a {
 }
 
 
+
+
+
+
+@media (width <= 1024px){
+
+    header {
+        position: relative;
+        padding: 80px;
+    }
+    .about-me{
+        bottom: -50px;
+        max-width: 75%;
+        position: absolute;
+    }
+    .caption {
+        width: 50%;
+        right: 10%;
+        top: 80px;
+    }
+    .about-me h2 {
+        text-align: right;
+        margin-right: 5%;
+    }
+    
+    .spacer {
+        float: left;
+        width: 65%;
+        margin-bottom: 50px;
+        height: 160px;
+    }
+    .image {
+        position: static;
+    }
+    header::after {
+        content: "";
+        width: 70%;
+    }
+    main {
+        padding: 100px;
+    }
+    main > * {
+        width: 100%;
+    }
+}
+
+@media (width <= 784px){
+    header, footer {
+        flex-direction: column;
+
+    }
+    header {
+        padding-bottom: 10px;
+    }
+    header::before {
+        transform: skewY(-20deg);
+        height: 30%;
+    }
+
+    .about-me {
+        position: static;
+    }
+    .image {
+        position: relative;
+    }
+    .caption {
+        width: 100%;
+        right: unset;
+        top: unset;
+        font-size: 40px;
+    }
+    .about-me {
+        justify-content: center;
+        min-width: 400px;
+        max-width: unset;
+        align-items: center;
+        box-shadow: unset;
+    }
+    .text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .about-me > h2 {
+
+        text-align: unset;
+    }
+    .spacer {
+        margin: 0;
+        float: unset;
+        width: unset;
+        height: unset;
+    }
+    main > * {
+        align-items: center;
+        text-align: center;
+    }
+    .work {
+        min-width: 320px;
+    }
+    footer {
+        align-items: center;
+    }
+    .contacts {
+        justify-content: center;
+        align-items: center;
+    }
+    footer p {
+        font-size: 20px;
+    }
+
+    html, body {
+    overflow-x: hidden;
+    }
+}
