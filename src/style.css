@@ -139,7 +139,7 @@ li {
 footer {
     background-color: #1190B1;
     color: white;
-
+    padding: 50px;
     gap: 40px;
     display: flex;
     justify-content: space-around;
@@ -157,7 +157,7 @@ footer p {
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 320px;
+    max-width: 400px;
     gap: 40px;
 }
 .contact-info {
@@ -287,7 +287,6 @@ a {
 @media (width <= 784px){
     header, footer {
         flex-direction: column;
-
     }
     header {
         padding-bottom: 10px;
@@ -331,6 +330,9 @@ a {
         width: unset;
         height: unset;
     }
+    main {
+        z-index: 1;
+    }
     main > * {
         align-items: center;
         text-align: center;
@@ -339,11 +341,15 @@ a {
         min-width: 320px;
     }
     footer {
+        padding: unset;
         align-items: center;
     }
     .contacts {
         justify-content: center;
         align-items: center;
+    }
+    .contact-info {
+        width: 100%;
     }
     footer p {
         font-size: 20px;
